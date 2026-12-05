@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>PrayerWidget</AssemblyName>
+    <RootNamespace>PrayerWidget</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>0.1.0</Version>
+    <InformationalVersion>0.1</InformationalVersion>
+    <Authors>Ummate Muhammad</Authors>
+    <Description>Open source Muslim Day style prayer times widget for Windows. GPS or any of the 64 districts of Bangladesh, five madhabs, forbidden times, Bangla digits.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Fonts\HindSiliguri-Regular.ttf" LogicalName="PrayerWidget.HindSiliguri-Regular.ttf" />
+    <EmbeddedResource Include="Fonts\HindSiliguri-Bold.ttf" LogicalName="PrayerWidget.HindSiliguri-Bold.ttf" />
+    <EmbeddedResource Include="Fonts\Inter-Regular.ttf" LogicalName="PrayerWidget.Inter-Regular.ttf" />
+    <EmbeddedResource Include="Fonts\Inter-Bold.ttf" LogicalName="PrayerWidget.Inter-Bold.ttf" />
+    <EmbeddedResource Include="Sounds\ForbiddenVoice.wav" LogicalName="PrayerWidget.ForbiddenVoice.wav" />
+    <EmbeddedResource Include="Sounds\PrayerAlarm.wav" LogicalName="PrayerWidget.PrayerAlarm.wav" />
+    <EmbeddedResource Include="Sounds\TasbihClick.wav" LogicalName="PrayerWidget.TasbihClick.wav" />
+    <EmbeddedResource Include="daily.json.gz" LogicalName="PrayerWidget.daily.json.gz" />
+    <EmbeddedResource Include="app.ico" LogicalName="PrayerWidget.app.ico" />
+  </ItemGroup>
+
+</Project>

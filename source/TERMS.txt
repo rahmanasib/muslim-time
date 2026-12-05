@@ -1,0 +1,56 @@
+MUSLIM TIME - TERMS AND CONDITIONS
+Version 0.01
+Developed by Ummate Muhammad
+
+Please read these terms carefully before installing Muslim Time.
+By clicking "I Agree" and installing this software, you accept the
+terms below. If you do not agree, please cancel the installation.
+
+1. FREE AND OPEN SOURCE
+Muslim Time is free software, released as open source under the MIT
+License (see the LICENSE file included with this package). You may
+use, copy, modify and share it under the terms of that license.
+
+2. PRAYER TIMES ARE FOR GUIDANCE
+Prayer times shown by this app are fetched from the Aladhan API and
+are provided for convenience and guidance only. They may differ by
+a few minutes from your local mosque or official calendar (for
+example, the Islamic Foundation Bangladesh calendar). Please verify
+important times, such as the end of Sehri and the start of Iftar,
+with a trusted local source. The developer is not responsible for
+any prayer missed or delayed because of a time shown by this app.
+
+3. RELIGIOUS INFORMATION
+The explanations shown in this app, including the note about the
+forbidden time after Asr, are general information based on the
+hadith sources cited in the app. They are not a fatwa. For personal
+religious rulings, please consult qualified local scholars.
+
+4. PRIVACY AND LOCATION
+This app does not collect, store on any server, or share your
+personal data. There are no accounts and no tracking. Your location
+is read on your own computer only so the app can fetch the prayer
+times for your area. Coordinates are sent only to the prayer time
+service (Aladhan API) over an encrypted HTTPS connection, and are
+never sold or used for advertising.
+
+5. ALARMS AND SOUNDS
+Alarm sounds and voice announcements in this app are simple
+reminders. They depend on your computer being on, awake and
+connected. Do not rely on them as your only reminder.
+
+6. NO WARRANTY
+This software is provided "as is", without any warranty of any kind.
+The developer does not guarantee that the app will always be
+available, error free, or that the times shown will always be
+correct. Use of this app is at your own risk.
+
+7. SAFE SOURCE
+Only download Muslim Time from the developer's official GitHub
+releases. Copies from other sources may be modified and unsafe.
+You can verify your download with the SHA-256 hash published with
+each release.
+
+8. CHANGES
+These terms may change with new versions of the app. The terms shown
+during installation of a version are the terms that apply to it.
