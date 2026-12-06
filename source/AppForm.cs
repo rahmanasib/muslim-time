@@ -85,7 +85,8 @@ namespace PrayerWidget
         private int _tasbihRound, _tasbihRounds, _tasbihToday;
 
         // settings
-        private ComboBox _setLangBox, _setLocBox, _setMadhabBox, _setAlarmBox;
+        private ComboBox _setLocBox, _setMadhabBox, _setAlarmBox;
+        private Button _langBnBtn, _langEnBtn;
         private Button _alarmTestBtn, _jamaatSaveBtn, _widgetShowBtn, _updateBtn;
         private CheckBox _wShow, _wTop, _wStart;
         private Label _updateStatus;
@@ -319,17 +320,22 @@ namespace PrayerWidget
             // direction can be verified by eye.
             _qiblaMapsBtn = new Button
             {
-                Location = new Point(224, 536),
-                Size = new Size(250, 36),
+                Location = new Point(149, 536),
+                Size = new Size(400, 36),
                 FlatStyle = FlatStyle.Flat,
                 BackColor = AppColors.Panel,
                 ForeColor = AppColors.Text,
-                Cursor = Cursors.Hand
+                Cursor = Cursors.Hand,
+                AutoEllipsis = false
             };
             _qiblaMapsBtn.FlatAppearance.BorderColor = AppColors.Border;
-            _qiblaMapsBtn.Click += (s, e) => OpenUrl("https://qiblafinder.withgoogle.com");
+            _qiblaMapsBtn.Click += (s, e) => OpenUrl(
+                "https://www.google.com/maps/dir/?api=1&origin=" +
+                _lat.ToString(CultureInfo.InvariantCulture) + "," +
+                _lon.ToString(CultureInfo.InvariantCulture) +
+                "&destination=21.4225,39.8262");
             _qiblaPage.Controls.Add(_qiblaMapsBtn);
-            RegText(_qiblaMapsBtn, "Google Maps এ কিবলা দেখুন", "See Qibla on Google Maps");
+            RegText(_qiblaMapsBtn, "Google Map এ Qibla দেখি", "See Qibla on Google Maps");
             RegFont(_qiblaMapsBtn, 12, false);
             _qiblaKaabaLink = new Label
             {
@@ -591,6 +597,45 @@ namespace PrayerWidget
             return l;
         }
 
+        private Button MakeLangToggleBtn(int x, int y, string text, bool bnSide)
+        {
+            var b = new Button
+            {
+                Location = new Point(x, y),
+                Size = new Size(90, 28),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = AppColors.PanelHi,
+                ForeColor = AppColors.Text,
+                Cursor = Cursors.Hand,
+                Text = text
+            };
+            b.FlatAppearance.BorderColor = AppColors.Border;
+            b.Font = bnSide ? F.Bn(11.5f, true) : F.En(11.5f, true);
+            b.Click += (s, e) => SetLanguage(bnSide ? "bn" : "en");
+            _settingsPage.Controls.Add(b);
+            return b;
+        }
+
+        private void UpdateLangToggle()
+        {
+            if (_langBnBtn == null || _langEnBtn == null) return;
+            _langBnBtn.BackColor = Bn ? AppColors.PillBg : AppColors.PanelHi;
+            _langBnBtn.ForeColor = Bn ? Theme.TimeGreen : AppColors.Text;
+            _langEnBtn.BackColor = Bn ? AppColors.PanelHi : AppColors.PillBg;
+            _langEnBtn.ForeColor = Bn ? AppColors.Text : Theme.TimeGreen;
+        }
+
+        private void SetLanguage(string lang)
+        {
+            if (_lang == lang) { UpdateLangToggle(); return; }
+            _lang = lang;
+            SaveCoreSettings();
+            ApplyLanguage();
+            UpdateLangToggle();
+            SyncWidget();
+            RefreshAllViews();
+        }
+
         private ComboBox MakeCombo(Control parent, int x, int y, int w)
         {
             var c = new ComboBox
@@ -651,10 +696,9 @@ namespace PrayerWidget
             };
             _settingsPage.Controls.Add(langLabel);
             langLabel.Font = F.Bn(12.5f, true);
-            _setLangBox = MakeCombo(_settingsPage, x + 140, y, 180);
-            _setLangBox.Items.Add("বাংলা");
-            _setLangBox.Items.Add("English");
-            _setLangBox.SelectedIndex = Bn ? 0 : 1;
+            _langBnBtn = MakeLangToggleBtn(x + 140, y, "বাংলা", true);
+            _langEnBtn = MakeLangToggleBtn(x + 232, y, "English", false);
+            UpdateLangToggle();
             y += 38;
             MakeLabel(_settingsPage, x, y + 3, 130, "এলাকা", "Location");
             _setLocBox = MakeCombo(_settingsPage, x + 140, y, 180);
@@ -665,7 +709,7 @@ namespace PrayerWidget
             var gpsHint = new Label
             {
                 Location = new Point(x + 336, y + 3),
-                Size = new Size(370, 32),
+                Size = new Size(370, 48),
                 ForeColor = AppColors.Muted
             };
             _settingsPage.Controls.Add(gpsHint);
@@ -758,15 +802,6 @@ namespace PrayerWidget
             _settingsPage.AutoScrollMinSize = new Size(0, y + 340);
 
             // wire events (after all controls exist)
-            _setLangBox.SelectedIndexChanged += (s, e) =>
-            {
-                if (_guard) return;
-                _lang = _setLangBox.SelectedIndex == 1 ? "en" : "bn";
-                SaveCoreSettings();
-                ApplyLanguage();
-                SyncWidget();
-                RefreshAllViews();
-            };
             _setLocBox.SelectedIndexChanged += async (s, e) =>
             {
                 if (_guard || _setLocBox.SelectedItem == null) return;
@@ -1106,6 +1141,7 @@ namespace PrayerWidget
 
         private void ApplyLanguage()
         {
+            UpdateLangToggle();
             foreach (var t in _texts) t.Item1.Text = Bn ? t.Item2 : t.Item3;
             foreach (var f in _fontReg) f.Item1.Font = F.Pick(Bn, f.Item2, f.Item3);
             _home.Bn = Bn;

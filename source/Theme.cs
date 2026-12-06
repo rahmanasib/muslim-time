@@ -76,15 +76,20 @@ namespace PrayerWidget
         }
 
         // Plain, highly readable font for English headings and times.
+        // Segoe UI is a Windows system font: text drawn from a memory
+        // loaded private font (the embedded Inter) renders without
+        // ClearType in standard WinForms controls and looks jagged,
+        // which users reported across the app. A system font renders
+        // smooth everywhere, in both the widget and the full app.
         public static Font DotFont(float size)
         {
-            return new Font(PickFamily(EnFonts(), "Inter"), size, FontStyle.Regular);
+            return new Font("Segoe UI", size, FontStyle.Regular);
         }
 
         // Every English text in the app uses the same plain font.
         public static Font EnFont(float size, bool bold)
         {
-            return new Font(PickFamily(EnFonts(), "Inter"), size, bold ? FontStyle.Bold : FontStyle.Regular);
+            return new Font("Segoe UI", size, bold ? FontStyle.Bold : FontStyle.Regular);
         }
 
         public static Font SymbolFont(float size)
